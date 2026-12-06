@@ -1,17 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
+import { SiGithub, SiMedium, SiYoutube } from "react-icons/si";
 import { SiteFooter } from "@/components/site-footer";
 import { VideoPreview } from "@/components/video-preview";
 import { getArticles } from "@/lib/articles";
-import { connections, profile, projects, selectedArticleSlugs } from "@/lib/portfolio";
+import { connections, profile, projects, selectedWritings, socials } from "@/lib/portfolio";
+
+const socialIcons = { GitHub: SiGithub, Medium: SiMedium, YouTube: SiYoutube };
 
 export default function Home() {
   const articlesBySlug = new Map(getArticles().map((article) => [article.slug, article]));
-  const articles = selectedArticleSlugs.map((slug) => {
-    const article = articlesBySlug.get(slug);
-    if (!article) throw new Error("Selected article not found: " + slug);
-    return article;
+  const writings = selectedWritings.map((entry) => {
+    if (typeof entry !== "string") return { key: entry.href, title: entry.title, href: entry.href, external: true, meta: "Medium" };
+    const article = articlesBySlug.get(entry);
+    if (!article) throw new Error("Selected article not found: " + entry);
+    return {
+      key: article.slug,
+      title: article.title,
+      href: "/writing/" + encodeURIComponent(article.slug),
+      external: false,
+      meta: article.readingMinutes + " min read",
+    };
   });
 
   return (
@@ -26,14 +36,27 @@ export default function Home() {
               <p className="home-role">
                 <span>{profile.role}</span>{" · "}<span className="home-location">{profile.location}</span>
               </p>
+              <ul className="home-socials">
+                {socials.map((social) => {
+                  const Icon = socialIcons[social.name as keyof typeof socialIcons];
+                  return (
+                    <li key={social.name}>
+                      <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.name} title={social.name}>
+                        <Icon size={16} aria-hidden="true" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </header>
 
           <section aria-labelledby="about-heading">
             <h2 className="section-title" id="about-heading">About</h2>
-            <p className="home-body">I build reliable systems, solve problems, and write about what I learn along the way.</p>
+            <p className="home-body">I build reliable systems, solve problems, tinker around and write about what I learn.</p>
             <p className="home-body">
-              My work spans Linux, networking, cloud infrastructure, AI applications, and software development.
+              My work primarily spans across distributed systems, linux, cloud infrastructure and applied AI. I work on what
+              interests me at other times. Be it research, reading books or playing sports.
             </p>
             <p className="home-body">
               Currently keeping systems reliable at{" "}
@@ -46,16 +69,23 @@ export default function Home() {
           <section id="writings" aria-labelledby="writings-heading">
             <h2 className="section-title" id="writings-heading">Writings</h2>
             <ul className="writing-list">
-              {articles.map((article) => (
-                <li key={article.slug}>
-                  <Link className="writing-row" href={"/writing/" + encodeURIComponent(article.slug)}>
-                    <span className="writing-title">{article.title}</span>
-                    <span className="writing-meta">{article.readingMinutes} min read</span>
-                  </Link>
+              {writings.map((writing) => (
+                <li key={writing.key}>
+                  {writing.external ? (
+                    <a className="writing-row" href={writing.href} target="_blank" rel="noopener noreferrer">
+                      <span className="writing-title">{writing.title}</span>
+                      <span className="writing-meta">{writing.meta} <ArrowUpRight size={12} aria-hidden="true" /></span>
+                    </a>
+                  ) : (
+                    <Link className="writing-row" href={writing.href}>
+                      <span className="writing-title">{writing.title}</span>
+                      <span className="writing-meta">{writing.meta}</span>
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
-            <a className="section-more" href="https://medium.com/@nishant19072003" target="_blank" rel="noopener noreferrer">
+            <a className="section-more" href="https://medium.com/@dematrix40" target="_blank" rel="noopener noreferrer">
               Read more on Medium <ArrowUpRight size={12} aria-hidden="true" />
             </a>
           </section>

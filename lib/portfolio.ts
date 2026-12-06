@@ -6,10 +6,20 @@ export const profile = {
   email: "nishant19072003@gmail.com",
 };
 
-export const selectedArticleSlugs = [
+export const socials = [
+  { name: "GitHub", href: "https://github.com/Nishant891" },
+  { name: "Medium", href: "https://medium.com/@dematrix40" },
+  { name: "YouTube", href: "https://www.youtube.com/@dematrixv0" },
+];
+
+// A string is a local article slug; an object is an external post.
+export const selectedWritings: (string | { title: string; href: string })[] = [
   "firecracker-microvm-installation-and-boot-up",
   "how-i-created-an-order-matching-engine",
-  "nutanix-internship",
+  {
+    title: "The best explanation of AWS",
+    href: "https://medium.com/@dematrix40/the-best-explanation-of-aws-d0b42720b8e8",
+  },
   "the-mathematicians-tool-to-detect-fraud",
 ];
 
