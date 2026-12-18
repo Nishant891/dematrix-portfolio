@@ -13,6 +13,7 @@ export const socials = [
 ] as const;
 
 export const selectedArticleSlugs = [
+  "local-llms-on-a-mac-lessons-from-running-them-day-to-day",
   "firecracker-microvm-installation-and-boot-up",
   "how-i-created-an-order-matching-engine",
   "the-best-explanation-of-aws",
@@ -21,19 +22,19 @@ export const selectedArticleSlugs = [
 
 export const projects = [
   {
-    name: "SEC Filing Analyzer",
-    href: "https://www.producthunt.com/products/sec-filing-analyzer",
-    description: "SEC fillings 10K, 8K analysis, implemented using RAG",
+    name: "hyprglass",
+    href: "https://www.youtube.com/watch?v=9mchvfJQieU",
+    description: "a pretty and complete arch linux desktop setup with 12 integrated tools",
   },
   {
     name: "jwt-authx",
     href: "https://www.npmjs.com/package/jwt-authx",
-    description: "Minimal, usable authentication template · 1,000+ npm downloads",
+    description: "minimal, usable authentication template · 1,000+ npm downloads",
   },
   {
-    name: "WebAssembly games",
+    name: "webassembly games",
     href: "https://nishant891.github.io/web-assembly-games/",
-    description: "Check it out, it’s fun.",
+    description: "check it out, it’s fun.",
   },
 ];
 

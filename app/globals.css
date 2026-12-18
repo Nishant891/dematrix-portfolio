@@ -142,6 +142,7 @@ section[id], [id^="article-"] { scroll-margin-top: 32px; }
   text-underline-offset: .14em;
   text-decoration-thickness: from-font;
   text-wrap: pretty;
+  text-transform: lowercase;
   transition: color .15s ease, text-decoration-color .15s ease;
 }
 .writing-row:hover .writing-title, .writing-row:focus-visible .writing-title { color: var(--ink); text-decoration-color: var(--ink); }
@@ -206,26 +207,17 @@ section[id], [id^="article-"] { scroll-margin-top: 32px; }
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 8%, transparent);
   text-decoration: none;
 }
-.building-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  color: var(--icon-ink);
-  border-radius: 11px;
-  background: var(--page);
-  box-shadow: 0 1px 4px #0000000d;
-}
 .building-card h3 { font-size: 15px; font-weight: 500; }
 .building-status { margin-left: auto; font-size: 13px; color: var(--body); white-space: nowrap; }
 .video-preview { margin-top: 12px; }
-.video-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #000; }
-.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: inherit; }
+.video-frame { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #000; }
+.video-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; border-radius: inherit; }
 .video-play {
   display: grid;
   place-items: center;
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -289,7 +281,7 @@ section[id], [id^="article-"] { scroll-margin-top: 32px; }
   text-decoration: none;
 }
 .article-header { display: flex; flex-direction: column; gap: 10px; margin-bottom: 48px; }
-.article-header h1 { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; text-wrap: balance; }
+.article-header h1 { font-size: 18px; font-weight: 500; line-height: 1.5; letter-spacing: -.01em; text-wrap: balance; text-transform: lowercase; }
 .article-meta { color: var(--faint); font-size: 13px; line-height: 1.4; }
 .article-body { color: color-mix(in oklab, var(--ink) 82%, var(--body)); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
 .article-body > :first-child { margin-top: 0; }
