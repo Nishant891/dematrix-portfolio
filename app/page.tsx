@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SocialIcon } from "@/components/social-icon";
 import { SiteFooter } from "@/components/site-footer";
 import { VideoPreview } from "@/components/video-preview";
@@ -41,10 +41,10 @@ export default function Home() {
 
           <section aria-labelledby="about-heading">
             <h2 className="section-title" id="about-heading">About</h2>
-            <p className="home-body">I build reliable systems, solve problems, tinker around and write about what I learn.</p>
+            <p className="home-body">I build reliable systems, solve problems, experiment with ideas, and write about what I learn.</p>
             <p className="home-body">
-              My work primarily spans across distributed systems, linux, cloud infrastructure and applied AI. I work on what
-              interests me at other times. Be it research, reading books or playing sports.
+              My work spans distributed systems, Linux, cloud infrastructure, and applied AI. Beyond that, I explore things
+              that interest me, whether that&apos;s research, reading books, or playing sports.
             </p>
             <p className="home-body">
               Currently keeping systems reliable at{" "}
@@ -90,17 +90,15 @@ export default function Home() {
 
           <section aria-labelledby="building-heading">
             <h2 className="section-title" id="building-heading">Currently building</h2>
-            <a className="building-card" href="https://github.com/Nishant891/hyprglass" target="_blank" rel="noopener noreferrer" aria-label="View Hyperglass on GitHub">
-              <span className="building-icon" aria-hidden="true">
-                <Github size={28} aria-hidden="true" />
-              </span>
-              <h3>Hyperglass</h3>
+            <a className="building-card" href="https://www.youtube.com/watch?v=c_sypnooAP8&t=11s" target="_blank" rel="noopener noreferrer" aria-label="Watch Open Source Alternative to OpenAI's Skydive on YouTube">
+              <h3>Open Source Alternative to OpenAI&apos;s Skydive</h3>
               <span className="building-status">In progress</span>
             </a>
             <VideoPreview
-              videoId="9mchvfJQieU"
-              title="Arch btw :) — Hyprglass, My Hyprland Rice"
-              thumbnail="https://i.ytimg.com/vi/9mchvfJQieU/hqdefault.jpg"
+              videoId="c_sypnooAP8"
+              start={11}
+              title="openai's skydive has some major flaws, so I am creating this"
+              thumbnail="/images/skydive-thumbnail.webp"
             />
           </section>
 
